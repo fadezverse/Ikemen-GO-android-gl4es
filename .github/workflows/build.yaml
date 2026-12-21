@@ -35,11 +35,11 @@ jobs:
           sudo apt install build-essential pkg-config autoconf automake libtool libtool-bin nasm yasm git make golang libasound2-dev
 
       - name: Setup Android NDK
-        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
 
       # Install the exact NDK version required by the project
       - name: Install NDK
-        run: sdkmanager "ndk;27.1.12297006" "cmake;3.22.1"
+        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.1.12297006" "cmake;3.22.1"
 
       - name: Setup Go
         uses: actions/setup-go@v4
