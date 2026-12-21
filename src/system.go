@@ -12,6 +12,7 @@ import (
 	"path"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"sort"
 	"strings"
 	"sync"
@@ -1940,6 +1941,10 @@ func (s *System) resetMatchData(assets bool) {
 		if len(p) > 0 {
 			sys.clearPlayerAssets(i, assets)
 		}
+	}
+	if assets {
+		runtime.GC()
+		debug.FreeOSMemory()
 	}
 }
 
