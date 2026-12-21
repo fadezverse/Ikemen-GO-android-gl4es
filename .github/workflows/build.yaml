@@ -35,7 +35,7 @@ jobs:
           sudo apt install build-essential pkg-config autoconf automake libtool libtool-bin nasm yasm git make golang libasound2-dev
 
       - name: Setup Android NDK
-        uses: android-actions/setup-android@v3
+        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
 
       # Install the exact NDK version required by the project
       - name: Install NDK
